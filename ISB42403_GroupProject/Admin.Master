@@ -1,0 +1,130 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="ISB42403_GroupProject.AdminMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Panel</title>
+    <link href="Styles/AdminStyle.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!-- TOP NAVIGATION BAR -->
+        <nav class="topnav" role="navigation" aria-label="Main navigation">
+
+            <div class="nav-left">
+                <h2 class="brand">Admin Panel</h2>
+            </div>
+
+            <!-- Hamburger / toggle for small screens -->
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="hamburger-icon">☰</span>
+            </button>
+
+            <!-- Menu (horizontal on large screens, collapsible on small screens) -->
+            <ul class="menu" id="mainMenu">
+                <li class="menu-item"><a href="AdminHome.aspx">🏠 Dashboard</a></li>
+                <li class="menu-item"><a href="AdminManageUsers.aspx">👥 Manage Users</a></li>
+                <li class="menu-item"><a href="AdminManageProducts.aspx">📦 Manage Products</a></li>
+                <li class="menu-item"><a href="AdminManageFeedback.aspx">📊 Manage Feedback</a></li>
+
+            </ul>
+
+            <div class="nav-right">
+                <asp:Button ID="btnLogout" runat="server" Text="Logout" CssClass="logout-btn" OnClick="btnLogout_Click" />
+            </div>
+
+        </nav>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="admin-container">
+            <main class="content-area" role="main">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+
+                    <div class="card">
+                        <h3>Total Users</h3>
+                        <p>150</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pending Feedback</h3>
+                        <p>12</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Active Products</h3>
+                        <p>45</p>
+                    </div>
+                </asp:ContentPlaceHolder>
+            </main>
+        </div>
+
+    </form>
+
+    <!-- Minimal JS for hamburger, dropdowns, and active link highlighting -->
+    <script>
+        (function () {
+            var toggle = document.querySelector('.nav-toggle');
+            var menu = document.getElementById('mainMenu');
+            var dropToggles = document.querySelectorAll('.has-dropdown > .drop-toggle');
+
+            // Toggle main menu (mobile)
+            toggle && toggle.addEventListener('click', function () {
+                var expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', (!expanded).toString());
+                menu.classList.toggle('menu-open');
+            });
+
+            // Close menu if clicked outside (mobile)
+            document.addEventListener('click', function (e) {
+                if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+                    menu.classList.remove('menu-open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Dropdown behaviour (keyboard+click)
+            dropToggles.forEach(function (dt) {
+                dt.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var parent = this.parentElement;
+                    var expanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', (!expanded).toString());
+                    parent.classList.toggle('dropdown-open');
+                });
+
+                dt.addEventListener('keydown', function (e) {
+                    // Allow Enter/Space to toggle
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        dt.click();
+                    }
+                });
+            });
+
+            // Active link detection: highlights menu item based on current location
+            (function highlightActive() {
+                try {
+                    var path = window.location.pathname.toLowerCase();
+                    var links = menu.querySelectorAll('a');
+                    links.forEach(function (a) {
+                        // Normalize urls: compare last part of path (page.aspx)
+                        var href = a.getAttribute('href');
+                        if (!href) return;
+                        var hrefNorm = href.split('?')[0].toLowerCase();
+                        // If href is absolute or relative, check endsWith
+                        if (path.endsWith(hrefNorm) || path === '/' + hrefNorm || (hrefNorm === '' && path === '/')) {
+                            a.classList.add('active');
+                        }
+                    });
+                } catch (err) {
+                    // silent fail
+                }
+            })();
+        })();
+    </script>
+</body>
+</html>

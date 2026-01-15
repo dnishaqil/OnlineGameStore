@@ -1,0 +1,241 @@
+﻿/* Page background and container */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #141421;
+    margin: 0;
+    padding: 0;
+    color: #eee;
+}
+
+.page-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    background-color: #1e1e2f;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    padding: 24px 30px 30px 30px;
+}
+
+/* Title */
+h1 {
+    color: #00aaff;
+    text-shadow: 0 0 10px #00aaff;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* Toolbar + labels */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.status-label {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.success-message {
+    color: #00ff90;
+}
+
+.error-message {
+    color: #ff4b5c;
+    margin-top: 10px;
+}
+
+/* Grid container */
+.grid-wrapper {
+    overflow-x: auto;
+}
+
+/* GridView core style */
+.gridview {
+    width: 100%;
+    border-collapse: collapse;
+    background: #252536;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+    /* Header row */
+    .gridview th {
+        background: #1e1e2f;
+        color: #00ffff;
+        font-weight: 600;
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #2c2c3a;
+    }
+
+    /* Data rows */
+    .gridview td {
+        padding: 12px 15px;
+        color: #ccc;
+        border-bottom: 1px solid #2c2c3a;
+    }
+
+    /* Hover effect */
+    .gridview tr:hover td {
+        background: rgba(0, 170, 255, 0.1);
+        color: #00aaff;
+        transition: all 0.3s;
+    }
+
+    /* Alternating row color */
+    .gridview tr:nth-child(even) td {
+        background: #292934;
+    }
+
+/* Cells */
+.rating-cell {
+    text-align: center;
+    font-weight: bold;
+}
+
+.date-cell {
+    font-size: 13px;
+    color: #bbb;
+    white-space: nowrap;
+}
+
+.comment-cell {
+    max-width: 350px;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* Buttons */
+.refresh-button,
+.edit-btn,
+.delete-btn,
+.update-btn,
+.cancel-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Specific button colors */
+.refresh-button {
+    background: #00aaff;
+    color: #fff;
+}
+
+    .refresh-button:hover {
+        background: #0090d6;
+        box-shadow: 0 0 8px #00aaff;
+    }
+
+.edit-btn {
+    background: #00aaff;
+    color: #fff;
+}
+
+    .edit-btn:hover {
+        background: #0090d6;
+        box-shadow: 0 0 8px #00aaff;
+    }
+
+.delete-btn {
+    background: #ff4b5c;
+    color: #fff;
+}
+
+    .delete-btn:hover {
+        background: #e63950;
+        box-shadow: 0 0 8px #ff4b5c;
+    }
+
+.update-btn {
+    background: #00ff90;
+    color: #1e1e2f;
+}
+
+    .update-btn:hover {
+        background: #00e07a;
+        box-shadow: 0 0 8px #00ff90;
+    }
+
+.cancel-btn {
+    background: #ffaa00;
+    color: #1e1e2f;
+}
+
+    .cancel-btn:hover {
+        background: #e68a00;
+        box-shadow: 0 0 8px #ffaa00;
+    }
+
+/* Edit mode inputs */
+.gridview input[type="text"],
+.gridview textarea,
+.gridview select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #2c2c3a;
+    background: #1e1e2f;
+    color: #fff;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gridview th,
+    .gridview td {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .refresh-button,
+    .sort
+    .edit-btn,
+    .delete-btn,
+    .update-btn,
+    .cancel-btn {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+.filter-dropdown {
+    background: #00aaff;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+    font-size: 13px;
+}
+
+    .filter-dropdown:hover {
+        background: #0090d6;
+        box-shadow: 0 0 8px #00aaff;
+    }
+
+    .filter-dropdown option {
+        color: #1e1e2f; 
+        background-color: #fff;
+    }
+
+.toolbar-controls {
+    display: flex;
+    gap: 10px; 
+    align-items: center;
+}

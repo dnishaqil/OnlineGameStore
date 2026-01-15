@@ -1,0 +1,27 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Account.master.cs" Inherits="ISB42403_GroupProject.Account" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Online Game Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="Styles/MasterPageStyle.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="container">
+
+            <!-- ===== LOGIN STATUS ===== -->
+            <asp:Panel ID="pnlLoginStatus" runat="server" CssClass="login-status">
+                <asp:Label ID="lblWelcome" runat="server" CssClass="welcome-text" />
+                <asp:Button ID="btnLogout" runat="server" Text="Logout" CssClass="logout-btn" OnClick="btnLogout_Click" />
+            </asp:Panel>
+
+            <!-- ===== PAGE CONTENT ===== -->
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+
+        </div>
+    </form>
+</body>
+</html>

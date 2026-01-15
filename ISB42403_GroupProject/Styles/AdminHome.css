@@ -1,0 +1,85 @@
+﻿
+.cards-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+/* Summary Cards */
+.card {
+    background: #252536;
+    padding: 20px;
+    border-radius: 12px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,170,255,0.5);
+    }
+
+    .card h3 {
+        color: #00aaff;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+.shortcut-buttons {
+    margin-bottom: 30px;
+}
+
+.shortcut-btn {
+    display: inline-block;
+    background: #00aaff;
+    color: #fff;
+    padding: 12px 20px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,170,255,0.4);
+    transition: all 0.3s;
+}
+
+    .shortcut-btn:hover {
+        background: #0090d6;
+        box-shadow: 0 4px 12px rgba(0,170,255,0.6);
+    }
+
+
+.gridview {
+    width: 100%;
+    border-collapse: collapse;
+    background: #252536;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+    .gridview th {
+        background: #1e1e2f;
+        color: #00ffff;
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #2c2c3a;
+    }
+
+    .gridview td {
+        padding: 12px 15px;
+        color: #ccc;
+        border-bottom: 1px solid #2c2c3a;
+    }
+
+    .gridview tr:hover td {
+        background: rgba(0, 170, 255, 0.1);
+        color: #00aaff;
+    }

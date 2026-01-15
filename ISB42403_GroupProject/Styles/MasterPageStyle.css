@@ -1,0 +1,72 @@
+﻿
+
+/* Login/logout container */
+.login-status {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    margin-left: auto; /* push it to the right of navbar */
+}
+
+
+.welcome-text {
+    font-weight: 500;
+    color: #222;
+}
+
+
+.login-link, .register-link {
+    text-decoration: none;
+    color: #0078ff;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+    .login-link:hover, .register-link:hover {
+        color: #005bb5;
+    }
+
+
+.logout-btn {
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+}
+
+    .logout-btn:hover {
+        background-color: #c0392b;
+    }
+
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    padding-left: 0;
+    list-style: none;
+    margin: 0;
+}
+
+.navbar li {
+    margin: 0 12px;
+}
+
+
+@media screen and (max-width: 768px) {
+    .login-status {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-left: 0;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

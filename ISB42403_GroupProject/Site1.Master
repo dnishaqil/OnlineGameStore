@@ -1,0 +1,60 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="ISB42403_GroupProject.Site1" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Online Game Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="Styles/HomePageStyle.css" rel="stylesheet" type="text/css" />
+    <link href="Styles/MasterPageStyle.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="container">
+
+            <header class="site-header">
+                <div class="logo">
+                    <img src="Images/logo.png" alt="Game Store Logo" />
+                    <h1>Online Game Store</h1>
+                </div>
+
+                <nav class="navbar">
+                    <ul>
+                        <li><a href="HomePage.aspx" class="nav-link">Home</a></li>
+                        <li><a href="Products.aspx" class="nav-link">Products</a></li>
+                        <li><a href="Cart.aspx" class="nav-link">Cart</a></li>
+                        <li><a href="PurchaseHistory.aspx" class="nav-link">History</a></li>
+
+                        <asp:PlaceHolder ID="phUserLinks" runat="server">
+                            <li><a href="Login.aspx" class="nav-link">Login</a></li>
+                            <li><a href="Register.aspx" class="nav-link">Register</a></li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phLoggedIn" runat="server" Visible="false">
+                            <li>
+                                <asp:Label ID="lblWelcome" runat="server" CssClass="nav-welcome" />
+                            </li>
+                            <li>
+                                <asp:ImageButton ID="btnLogout" runat="server" CssClass="logout-button"
+                                    OnClick="btnLogout_Click" ImageUrl="~/Images/logout.png" AlternateText="Logout" />
+                            </li>
+                        </asp:PlaceHolder>
+                    </ul>
+                </nav>
+            </header>
+
+            <main class="main-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+
+            <footer class="site-footer">
+                <p>&copy; 2025 <span>Online Game Store</span>. All rights reserved.</p>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
